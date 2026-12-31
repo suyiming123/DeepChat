@@ -47,7 +47,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "DeepChat-${GITHUB_REF_NAME}-release.apk"
-          gh release create "${GITHUB_REF_NAME}" "DeepChat-${GITHUB_REF_NAME}-release.apk" \
-            --title "DeepChat ${GITHUB_REF_NAME}" \
-            --generate-notes
+          TAG="${GITHUB_REF_NAME}"
+          ASSET_REL="DeepChat-${TAG}-release.apk"
+          ASSET_DBG="DeepChat-${TAG}-debug.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$ASSET_REL"
+          cp app/build/outputs/apk/debug/app-debug.apk "$ASSET_DBG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET_REL" "$ASSET_DBG" --clobber
+          else
+            gh release create "$TAG" "$ASSET_REL" "$ASSET_DBG" --title "DeepChat $TAG" --generate-notes
+          fi
