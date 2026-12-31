@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeepChat</string>
+    <string name="accessibility_label">DeepChat·设备助手</string>
+    <string name="accessibility_desc">开启后，AI 助手可以在你的授权下读取屏幕文字、点击控件、返回/主页/最近任务，用于执行你下达的手机操作指令。不开启时 AI 只能聊天。</string>
+</resources>
